@@ -2,31 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
+
 body {
-  background-image: url('../bg-tablet-pattern.svg');
+  background-image: url('/bg-tablet-pattern.svg');
   background-repeat: no-repeat;
   background-size: 800px;
   background-position: 90% -25%;
 }
 
+
 #cta {
-    background-image: url('../bg-simplify-section-desktop.svg');
+    background-image: url('/bg-simplify-section-desktop.svg');
     background-repeat: no-repeat;
 }
 
-@media(max-width: 576px) {
+
+@media (max-width: 576px) {
     body {
         background-position: 50px -50px;
         background-size: 500px;
     }
 
+
     #cta {
-        background-image: url('../bg-simplify-section-mobile.svg');
+        background-image: url('/bg-simplify-section-mobile.svg');
     }
 }
 
 
-/* Hamburger Menu */
+
+/* ============================================
+   HAMBURGER MENU STYLES
+   ============================================ */
+
 .hamburger {
     cursor: pointer;
     width: 24px;
@@ -56,9 +64,9 @@ body {
     transform: translateY(14px);
 }
 
+/* Combined transform properties */
 .open {
-    transform: rotate(90deg);
-    transform: translateY(0px);
+    transform: rotate(90deg) translateY(0px);
 }
 
 .open .hamburger-top {
@@ -71,4 +79,70 @@ body {
 
 .open .hamburger-bottom {
     transform: rotate(-45deg) translateY(6px) translate(-6px);
+}
+
+/* ============================================
+   MOBILE MENU STYLES - VERTICAL STACK
+   ============================================ */
+
+/* FIXED: Space added after @media keyword */
+@media (max-width: 768px) {
+    /* Mobile menu positioning and styling */
+    #menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        margin: 1rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        z-index: 50;
+    }
+    
+    /* Each link is a block element - stacks vertically */
+    #menu a {
+        display: block;
+        padding: 0.75rem 1.5rem;
+        text-align: center;
+        transition: background-color 0.3s ease, color 0.3s ease;
+        border-bottom: 1px solid #f3f4f6;
+    }
+    
+    /* Remove border from last item */
+    #menu a:last-child {
+        border-bottom: none;
+    }
+    
+    /* Hover effect */
+    #menu a:hover {
+        background-color: #f3f4f6;
+        color: #dc2626;
+    }
+}
+
+/* Ensure mobile menu is hidden on desktop */
+@media (min-width: 769px) {
+    #menu {
+        display: none !important;
+    }
+}
+
+/* ============================================
+   SMOOTH TRANSITIONS
+   ============================================ */
+
+#menu {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#menu.hidden {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+}
+
+#menu:not(.hidden) {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
 }

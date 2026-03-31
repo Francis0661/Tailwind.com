@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"name": "Build with Tailwind",
+			"path": "."
+		},
+		{
+			"name": "images",
+			"path": "../../../Downloads/manage-landing-page-master/manage-landing-page-master/images"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "Build with Tailwind"
+	}
+}
